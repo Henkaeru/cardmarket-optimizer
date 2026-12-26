@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "name": "Cardmarket Optimizer",
+  "version": "1.1.0",
+  "description": "Buys a wants list cheaper than the Shopping Wizard: one Wizard run + its sellers' full stock + shipping-aware packing.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "https://www.cardmarket.com/*",
+    "https://help.cardmarket.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": [
+      "parse.js",
+      "model.js",
+      "optimizer.js",
+      "pipeline.js",
+      "background.js",
+      "dev.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.cardmarket.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cardmarket-optimizer@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

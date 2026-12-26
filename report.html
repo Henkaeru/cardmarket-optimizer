@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cardmarket Optimizer</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --good:#0b7a4b; --bg:#f7f8fa; }
+  body { font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: var(--bg); margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; } .card.ours b { color: var(--good); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0; }
+  .bar i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; }
+  summary { padding: 10px 14px; cursor: pointer; display: flex; gap: 12px; align-items: baseline; }
+  summary .n { margin-left: auto; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } td, th { padding: 4px 14px; border-top: 1px solid var(--line); text-align: left; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-height: 220px; overflow: auto; font-size: 12px; }
+  .err { color: #b42318; font-weight: 600; } a { color: inherit; }
+  .bar-row { display: flex; gap: 10px; align-items: center; margin: 12px 0; } select { font: inherit; padding: 3px 6px; }
+  button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+</style></head>
+<body><main>
+  <h1>Cardmarket Optimizer</h1>
+  <div class="muted" id="sub">Open one of your wants lists on Cardmarket and click “Optimize this list”.</div>
+  <div id="progress" hidden><div id="phase"></div><div class="bar"><i id="barfill"></i></div></div>
+  <div class="bar-row"><span id="error" class="err"></span><span id="actions"></span><span style="margin-left:auto" id="historyBox"></span></div>
+  <div id="cart"></div>
+  <div id="result"></div>
+  <h3>Log</h3><pre id="log">–</pre>
+</main><script src="report.js"></script></body></html>

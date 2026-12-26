@@ -1,0 +1,6 @@
+node_modules/
+dist/
+__pycache__/
+# Local only: the research behind the method (saved Cardmarket pages, experiments) and the tests that use it.
+research/
+test/
