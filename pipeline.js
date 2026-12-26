@@ -1,8 +1,8 @@
-// The method (research/method.md), one Shopping Wizard run per list:
+// The method, one Shopping Wizard run per list:
 //   1. Wizard "Reduce Price" -> a good basket + the sellers worth looking at + shops' real shipping prices
 //   2. each of those sellers' wants view = their full stock for the list
 //   3. optimise cards + shipping (letter weight steps), starting from the Wizard's basket
-// (A "Reduce Shipments" run added nothing on the research deck: 197.45 vs 197.44 € for +45 pages.)
+// (A "Reduce Shipments" run added nothing on the test deck: 197.45 vs 197.44 € for +45 pages.)
 //
 // All I/O is injected, so the add-on and the node tests run the same code:
 //   io.page(path) -> Document             io.wizard() -> {form, doc}: the Wizard form and its result page
